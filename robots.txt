@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /hehehe/
+
+Sitemap: https://alextrubin.github.io/sitemap.xml
