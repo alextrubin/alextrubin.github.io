@@ -4,7 +4,7 @@ og_image: /images/portfolio/og.jpg   # превью для Telegram/почты, 
 ui:
   name:     {ru: "Алексей Трубин", en: "Alexey Trubin"}
   role:     {ru: "фотограф дикой природы", en: "wildlife photographer"}
-  intro:    {ru: "из Лесного, Россия. Фотографирую птиц, животных и насекомых.", en: "based in Lesnoy, Russia. I photograph birds, animals and other wildlife."}
+  intro:    {ru: " ", en: " "}
   about:    {ru: "Обо мне", en: "About"}
   contact:  {ru: "Контакты", en: "Contact"}
   awards:   {ru: "Награды и проекты", en: "Awards & Projects"}
