@@ -17,11 +17,11 @@ sections:
   - id: landscapes
     title: {ru: "Пейзажи", en: "Landscapes"}
   - id: macro
-    title: {ru: "Макрофотография", en: "Macro"}
+    title: {ru: "Макро", en: "Macro"}
   - id: portraits
     title: {ru: "Портреты", en: "Portraits"}
   - id: astro
-    title: {ru: "Астрофотография", en: "Astrophotography"}
+    title: {ru: "Астро", en: "Astrophotography"}
   - id: others
     title: {ru: "Другое", en: "Others"}
 
