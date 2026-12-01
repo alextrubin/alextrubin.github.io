@@ -4,7 +4,7 @@ og_image: /images/portfolio/og.jpg   # превью для Telegram/почты, 
 ui:
   name:     {ru: "Алексей Трубин", en: "Alexey Trubin"}
   role:     {ru: "фотограф дикой природы", en: "wildlife photographer"}
-  intro:    {ru: " ", en: " "}
+  intro:    {ru: "из Лесного, Россия. Фотографирую птиц, животных и насекомых.", en: "based in Lesnoy, Russia. I photograph birds, animals and other wildlife."}
   about:    {ru: "Обо мне", en: "About"}
   contact:  {ru: "Контакты", en: "Contact"}
   awards:   {ru: "Награды и проекты", en: "Awards & Projects"}
@@ -48,7 +48,7 @@ awards:
     - title: "35AWARDS"
       event: "Repeatedly placed in the top 3% of themed contests; reached the second stage of the main contest"
     - title: "Organizer of the exhibition The Big World of Little Birds"
-      event: 'A solo exhibition at the library in Lesnoy and <a href="https://www.figma.com/design/psVS5O1d9mAE6W4soO3Zfa/The-Big-World-of-Little-Birds" target="_blank" rel="noopener noreferrer">online</a>'
+      event: "A solo exhibition at the library in Lesnoy and <a href=\"https://www.figma.com/design/psVS5O1d9mAE6W4soO3Zfa/The-Big-World-of-Little-Birds\" target=\"_blank\" rel=\"noopener noreferrer\">online</a>"
 
 about:
   ru:
