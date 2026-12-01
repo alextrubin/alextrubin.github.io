@@ -6,51 +6,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="ttW5voKrRjMLCjLxwPP8NInk2zlTU0TFIsBumOIOUPk" />
 
-<!-- ─────────────── Базовые мета ─────────────── -->
+<!-- Базовые метаданные -->
 <title>{{ d.ui.name[l] }} — {{ d.ui.role[l] }}</title>
-<meta name="description" content="{{ d.ui.intro[l] }}">
-<meta name="author"      content="{{ d.ui.name[l] }}">
+<meta name="description" content="{{ d.ui.role[l] | capitalize }} {{ d.ui.intro[l] }}">
+<meta name="author" content="{{ d.ui.name[l] }}">
 
-<!-- ─────────────── Open Graph ───────────────
-     Как выглядит превью, когда ссылку кидают в Telegram,
-     WhatsApp, Slack, почту и т.д. -->
-<meta property="og:type"        content="website">
-<meta property="og:site_name"   content="{{ d.ui.name[l] }}">
-<meta property="og:locale"      content="{{ l }}">
-<meta property="og:url"         content="{{ site.url }}{{ page.url }}">
-<meta property="og:title"       content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
-<meta property="og:description" content="{{ d.ui.intro[l] }}">
-<meta property="og:image"       content="{{ site.url }}{{ d.og_image }}">
-<meta property="og:image:width"  content="1200">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ d.ui.name[l] }}">
+<meta property="og:locale" content="{{ l }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:title" content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
+<meta property="og:description" content="{{ d.ui.role[l] | capitalize }} {{ d.ui.intro[l] }}">
+<meta property="og:image" content="{{ site.url }}{{ d.og_image }}">
+<meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt"   content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
+<meta property="og:image:alt" content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
 
-<!-- ─────────────── Twitter / X ───────────────
-     summary_large_image — картинка на всю ширину карточки. -->
-<meta name="twitter:card"        content="summary_large_image">
-<meta name="twitter:title"       content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
-<meta name="twitter:description" content="{{ d.ui.intro[l] }}">
-<meta name="twitter:image"       content="{{ site.url }}{{ d.og_image }}">
-<meta name="twitter:image:alt"   content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
+<meta name="twitter:description" content="{{ d.ui.role[l] | capitalize }} {{ d.ui.intro[l] }}">
+<meta name="twitter:image" content="{{ site.url }}{{ d.og_image }}">
+<meta name="twitter:image:alt" content="{{ d.ui.name[l] }} — {{ d.ui.role[l] }}">
 
-<!-- ─────────────── Языковые версии и canonical ─────────────── -->
+<!-- Языковые версии и canonical -->
 <link rel="alternate" hreflang="ru" href="{{ site.url }}/">
 <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 
-<!-- ─────────────── Иконки ─────────────── -->
-<link rel="icon"             type="image/png" href="/favicon.png">
+<!-- Структурированные данные: информация об авторе портфолио -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#person",
+  "name": "Алексей Трубин",
+  "alternateName": "Alexey Trubin",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/images/me.jpg",
+  "jobTitle": "Wildlife Photographer",
+  "description": "{{ d.ui.role[l] | capitalize }} {{ d.ui.intro[l] }}",
+  "homeLocation": {
+    "@type": "Place",
+    "name": "Лесной, Россия"
+  },
+  "knowsAbout": [
+    "Wildlife photography",
+    "Bird photography",
+    "Animal photography"
+  ]
+}
+</script>
+
+<!-- Иконки -->
+<link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<!-- ─────────────── Цвет адресной строки мобильных браузеров ───────────────
-     Статическое значение — светлая тема. Инлайн-скрипт ниже
-     перекрасит его в тёмный, если тема тёмная (без вспышки). -->
 <meta name="theme-color" content="#faf8f4">
 
-<!-- ─────────────── Шрифты ───────────────
-     preconnect ускоряет соединение с серверами Google Fonts.
-     Кириллица подгружается автоматически: Google отдаёт CSS
-     с unicode-range, и браузер качает только нужные файлы. -->
+<!-- Шрифты -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -59,10 +75,6 @@
 </head>
 <body>
 
-<!-- ─────────────── Тема ДО первой отрисовки ───────────────
-     Этот скрипт выполняется, пока <body> ещё разбирается парсером.
-     Он ставит .dark-theme и обновляет theme-color ДО того, как
-     страница будет отрисована — поэтому нет вспышки белым. -->
 <script>
 try {
   if (!localStorage.theme) {
@@ -75,9 +87,9 @@ try {
     if (m) m.content = '#0f0e0c';
   }
 } catch(e) { /* приватный режим — просто игнорируем */ }
+
 </script>
 
-<!-- ─────────────── Шапка ─────────────── -->
 <header class="top">
   <span class="brand">{{ d.ui.brand[l] }}</span>
 
@@ -85,7 +97,7 @@ try {
     <ul>
       {% for s in d.sections %}
         {% assign pre = '/images/portfolio/' | append: s.id | append: '/' %}
-        {% assign n   = site.static_files | where_exp: "f", "f.path contains pre" %}
+        {% assign n = site.static_files | where_exp: "f", "f.path contains pre" %}
         {% if n.size > 0 %}
           <li><a href="#{{ s.id }}">{{ s.title[l] }}</a></li>
         {% endif %}
@@ -104,15 +116,12 @@ try {
 
 <footer>© {{ 'now' | date: '%Y' }} {{ d.ui.name[l] }}. {{ d.ui.rights[l] }}</footer>
 
-<!-- ─────────────── Lightbox ───────────────
-     aria-hidden="true" до открытия, lightbox.js переключает его
-     в "false" при показе. Это правильный шаблон для модалок. -->
 <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
-  <button class="close-lightbox"  type="button" aria-label="Close">&times;</button>
-  <button class="lightbox-prev"   type="button" aria-label="Previous">‹</button>
-  <img    class="lightbox-image"  id="lightbox-img" src="" alt="">
-  <button class="lightbox-next"   type="button" aria-label="Next">›</button>
-  <div    class="lightbox-caption" id="lightbox-caption"></div>
+  <button class="close-lightbox" type="button" aria-label="Close">&times;</button>
+  <button class="lightbox-prev" type="button" aria-label="Previous">‹</button>
+  <img class="lightbox-image" id="lightbox-img" src="" alt="">
+  <button class="lightbox-next" type="button" aria-label="Next">›</button>
+  <div class="lightbox-caption" id="lightbox-caption"></div>
 </div>
 
 <script src="/js/lightbox.js"></script>
