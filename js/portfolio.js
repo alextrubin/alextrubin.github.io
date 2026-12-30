@@ -139,35 +139,40 @@
   document.querySelectorAll('.g').forEach(function(g){
     var imgs = [].slice.call(g.querySelectorAll('img'));
 
-    // Ждём, пока браузер узнает натуральные размеры всех кадров.
-    // decode() может не поддерживаться — тогда просто резолвимся.
-    var ready = Promise.all(imgs.map(function(i){
-      return i.decode
-        ? i.decode().catch(function(){})
-        : Promise.resolve();
-    }));
+    // Не ждём загрузки всей галереи: сначала показываем её с
+    // временными пропорциями, затем уточняем раскладку по мере
+    // загрузки отдельных кадров.
+    imgs.forEach(function(i){
+      var a = i.parentNode;
+      a.r = (i.naturalWidth / i.naturalHeight) || 1.5;
 
-    ready.then(function(){
-      imgs.forEach(function(i){
-        // Соотношение сторон кадра — основа укладки
-        i.parentNode.r = (i.naturalWidth / i.naturalHeight) || 1.5;
-      });
+      function updateRatio(){
+        if (i.naturalWidth && i.naturalHeight){
+          a.r = i.naturalWidth / i.naturalHeight;
+          layout(g);
+        }
+      }
 
-      layout(g);
-      g.classList.add('ready'); // проявляем галерею (opacity 0 → 1)
+      if (i.complete){
+        updateRatio();
+      } else {
+        i.addEventListener('load', updateRatio, {once:true});
+      }
+    });
 
-      // Пересчёт при изменении ширины контейнера (с дебаунсом,
-      // чтобы не дёргать layout на каждый пиксель ресайза)
-      var lastW = g.clientWidth, timer;
-      addEventListener('resize', function(){
-        clearTimeout(timer);
-        timer = setTimeout(function(){
-          if (g.clientWidth !== lastW){
-            lastW = g.clientWidth;
-            layout(g);
-          }
-        }, 120);
-      });
+    layout(g);
+    g.classList.add('ready'); // показываем галерею сразу
+
+    // Пересчёт при изменении ширины контейнера (с дебаунсом)
+    var lastW = g.clientWidth, timer;
+    addEventListener('resize', function(){
+      clearTimeout(timer);
+      timer = setTimeout(function(){
+        if (g.clientWidth !== lastW){
+          lastW = g.clientWidth;
+          layout(g);
+        }
+      }, 120);
     });
   });
 })();
