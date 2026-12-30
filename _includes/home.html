@@ -8,7 +8,7 @@
 {% assign files = site.static_files | where_exp: "f", "f.path contains pre" | sort: "path" %}
 {% if files.size > 0 %}<section class="sec" id="{{ s.id }}"><h2>{{ s.title[l] }}</h2>
 <div class="g">{% for f in files %}{% if forloop.first and forloop.parentloop.first %}{% continue %}{% endif %}{% assign k = s.id | append: '/' | append: f.name %}{% assign cap = d.captions[k][l] | default: '' %}
-<a href="#" class="lightbox-trigger" data-image="{{ f.path }}" data-caption="{{ cap }}"><img src="{{ f.path }}" alt="{{ cap | default: s.title[l] }}"></a>{% endfor %}</div></section>{% endif %}{% endfor %}
+<a href="#" class="lightbox-trigger" data-image="{{ f.path }}" data-caption="{{ cap }}"><img src="{{ f.path }}" alt="{{ cap | default: s.title[l] }}" loading="lazy" decoding="async"></a>{% endfor %}</div></section>{% endif %}{% endfor %}
 {% assign award_files = site.static_files | where_exp: "f", "f.path contains '/images/awards/'" | sort: "path" %}
 <section class="sec" id="awards">
   <h2>{{ d.ui.awards[l] }}</h2>
